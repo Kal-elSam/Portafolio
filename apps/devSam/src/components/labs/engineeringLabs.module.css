@@ -1,0 +1,94 @@
+.lab {
+  display: grid;
+  gap: 1rem;
+  max-width: 64rem;
+  margin-top: 2rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.lab select,
+.lab button {
+  min-height: 2.75rem;
+  padding: 0.6rem 0.8rem;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-family: var(--mono);
+}
+.lab select {
+  max-width: 100%;
+  width: fit-content;
+}
+.lab button {
+  cursor: pointer;
+}
+.lab button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.lab button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  margin: 0;
+}
+.tile {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.tile h3,
+.tile dd {
+  color: var(--accent);
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+}
+.tile p,
+.tile dt {
+  margin: 0.3rem 0;
+  color: var(--muted);
+}
+.result {
+  padding: 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+.result strong {
+  color: var(--accent);
+}
+.result p {
+  margin: 0.5rem 0 0;
+}
+.note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.check input {
+  accent-color: var(--accent);
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: none;
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+}

@@ -655,6 +655,16 @@ export default function AriCase() {
           </p>
         </div>
       </section>
+      <section
+        className={shared.section}
+        aria-label="Interactive demonstration"
+      >
+        <div className={shared.wrap}>
+          <Link className={shared.cta} href="/work/engineering-labs#booking">
+            Open interactive lab
+          </Link>
+        </div>
+      </section>
     </CaseShell>
   );
 }

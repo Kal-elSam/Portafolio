@@ -4,7 +4,6 @@ import { gsap, useGSAP } from '@/components/prototype/gsap';
 
 import { MQ_ANY } from './motion';
 import {
-  CONTRIBUTIONS_2026,
   COPY,
   CV_HREF,
   HERO_STATEMENT,
@@ -13,6 +12,8 @@ import {
   STACK_COUNTS,
   WORKED_FOR,
 } from './workData';
+
+import type { ContributionSnapshot } from '@/lib/publicProfile';
 
 import styles from './hero.module.css';
 
@@ -263,7 +264,11 @@ function Guides({ side }: { side: 'back' | 'front' }) {
 // The entrance is CSS (it plays at first paint, before any script); script
 // only turns the rings, adds pointer depth and counts the figures up. The base
 // markup is the complete static state.
-export default function Hero() {
+export default function Hero({
+  contributions,
+}: {
+  contributions: ContributionSnapshot;
+}) {
   const sectionRef = useRef<HTMLElement>(null);
   const readoutRef = useRef<HTMLParagraphElement>(null);
   const pausedRef = useRef(0);
@@ -808,9 +813,11 @@ export default function Hero() {
           <dd className={styles.figure}>{SOFTWARE_SINCE}</dd>
         </div>
         <div className={styles.fact}>
-          <dt>Contributions in 2026</dt>
-          <dd className={styles.figure} data-count={CONTRIBUTIONS_2026}>
-            {CONTRIBUTIONS_2026.toLocaleString('en-US')}
+          <dt title={`GitHub snapshot read ${contributions.readOn}`}>
+            GitHub contributions · last year
+          </dt>
+          <dd className={styles.figure} data-count={contributions.total}>
+            {contributions.total.toLocaleString('en-US')}
           </dd>
         </div>
       </dl>

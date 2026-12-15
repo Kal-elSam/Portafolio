@@ -15,6 +15,8 @@ import {
 } from './data';
 import { MQ_NARROW, MQ_WIDE } from './motion';
 
+import type { NpmSignal } from '@/lib/publicProfile';
+
 import home from './home.module.css';
 import styles from './kairoRuntime.module.css';
 
@@ -152,7 +154,7 @@ const positionAt = (p: number) => {
   return i + (p - STARTS[i]) / (STARTS[i + 1] - STARTS[i]);
 };
 
-export default function KairoRuntime() {
+export default function KairoRuntime({ npm }: { npm: NpmSignal }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
 
@@ -301,6 +303,18 @@ export default function KairoRuntime() {
           </ol>
         </div>
 
+        <p className={styles.credit}>
+          <a
+            href="https://www.npmjs.com/package/@kal-elsam/kairo-runtime"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            npm latest {npm.version}
+          </a>
+          {' · '}
+          {npm.downloads.toLocaleString('en-US')} downloads ({npm.start} to{' '}
+          {npm.end}). Includes automated installs.
+        </p>
         <p className={styles.credit}>
           Built on top of{' '}
           <a href={GENTLE_AI_REPO} target="_blank" rel="noopener noreferrer">

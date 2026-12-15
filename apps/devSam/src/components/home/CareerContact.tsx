@@ -8,10 +8,16 @@ import ContributionGraph from './ContributionGraph';
 import { CONTACT_LINKS } from './data';
 import { MQ_ANY } from './motion';
 
+import type { ContributionSnapshot } from '@/lib/publicProfile';
+
 import styles from './career.module.css';
 import home from './home.module.css';
 
-export default function CareerContact() {
+export default function CareerContact({
+  contributions,
+}: {
+  contributions: ContributionSnapshot;
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   // One idea: time is drawn in. Bars grow from their start month and the
@@ -109,7 +115,7 @@ export default function CareerContact() {
           </ul>
         </div>
 
-        <ContributionGraph />
+        <ContributionGraph contributions={contributions} />
       </section>
 
       <section

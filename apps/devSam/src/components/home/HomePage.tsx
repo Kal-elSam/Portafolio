@@ -9,6 +9,8 @@ import Hero from './Hero';
 import HomeNav from './HomeNav';
 import SectionNav from './SectionNav';
 
+import type { PublicProfile } from '@/lib/publicProfile';
+
 import home from './home.module.css';
 
 // Everything below the hero. Still rendered on the server, so the page is
@@ -27,9 +29,13 @@ const BugHunt = dynamic(() => import('./game/BugHunt'));
 type HomePageProps = {
   /** next/font variable classes for this route only. */
   fontClassName: string;
+  publicProfile: PublicProfile;
 };
 
-export default function HomePage({ fontClassName }: HomePageProps) {
+export default function HomePage({
+  fontClassName,
+  publicProfile,
+}: HomePageProps) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   // Paint the document with the theme field so overscroll never shows white.
@@ -82,15 +88,15 @@ export default function HomePage({ fontClassName }: HomePageProps) {
       <SectionNav />
       <main id="main">
         <div id="home">
-          <Hero />
+          <Hero contributions={publicProfile.contributions} />
         </div>
         <div id="building">
           <KairoStage />
         </div>
-        <KairoRuntime />
+        <KairoRuntime npm={publicProfile.npm} />
         <Work />
         <AiInAction />
-        <CareerContact />
+        <CareerContact contributions={publicProfile.contributions} />
         <BugHunt />
       </main>
     </div>

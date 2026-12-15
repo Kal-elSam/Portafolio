@@ -575,6 +575,16 @@ export default function KairoCase() {
           </div>
         </div>
       </section>
+      <section
+        className={shared.section}
+        aria-label="Interactive demonstration"
+      >
+        <div className={shared.wrap}>
+          <Link className={shared.cta} href="/work/engineering-labs#routing">
+            Open interactive lab
+          </Link>
+        </div>
+      </section>
     </CaseShell>
   );
 }
